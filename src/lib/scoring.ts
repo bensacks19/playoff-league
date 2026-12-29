@@ -1,0 +1,74 @@
+// League scoring, applied to Sleeper's raw per-game stat lines.
+//
+// Sleeper stat objects are sparse: a missing key means the event didn't happen,
+// so every read defaults to 0. Field names were checked against the 2025
+// postseason (api.sleeper.app/v1/stats/nfl/post/2025/{1-4}).
+
+export type RawStats = Record<string, number | undefined>;
+
+const n = (s: RawStats, k: string) => s[k] ?? 0;
+
+/** QB / RB / WR / TE: The Rook's scoring with half a point per reception. */
+export function offensePoints(s: RawStats): number {
+  return (
+    n(s, "pass_yd") * 0.04 +
+    n(s, "pass_td") * 5 +
+    n(s, "pass_int") * -2 +
+    n(s, "pass_2pt") * 2 +
+    n(s, "rush_yd") * 0.1 +
+    n(s, "rush_td") * 6 +
+    n(s, "rush_2pt") * 2 +
+    n(s, "rec") * 0.5 +
+    n(s, "rec_yd") * 0.1 +
+    n(s, "rec_td") * 6 +
+    n(s, "rec_2pt") * 2 +
+    n(s, "fum_lost") * -2
+  );
+}
+
+/**
+ * Kicker: 1 per extra point; a made field goal is worth 0.1 x its distance with
+ * a floor of 3.0. Sleeper reports `fgm_yds_over_30` (the yards beyond 30 summed
+ * over made kicks), so each make is 3 plus a tenth of a point per yard past 30.
+ * Misses never cost points.
+ */
+export function kickerPoints(s: RawStats): number {
+  return n(s, "xpm") + n(s, "fgm") * 3 + n(s, "fgm_yds_over_30") * 0.1;
+}
+
+/** Points-allowed scale from the rules sheet, indexed by points allowed 0–37; 38+ is -4. */
+const PA_SCALE = [
+  10, 10, 9, 9, 8, 8, 7, 7, 6, 6, 5, 5, 4, 4, 4, 3, 3, 3, 2, // 0–18
+  2, 2, 1, 1, 1, 0, 0, 0, 0, 0, -1, -1, -1, -2, -2, -2, -3, -3, -3, // 19–37
+];
+
+export function pointsAllowedScore(allowed: number): number {
+  if (allowed < 0) return PA_SCALE[0];
+  return allowed >= PA_SCALE.length ? -4 : PA_SCALE[Math.floor(allowed)];
+}
+
+/**
+ * Team defense. Points allowed is Sleeper's `pts_allow` as-is (it already drops
+ * the 6 for touchdowns the other team's defense scores). Every defensive and
+ * special-teams touchdown counts.
+ */
+export function defensePoints(s: RawStats): number {
+  return (
+    n(s, "sack") * 1 +
+    n(s, "int") * 2 +
+    n(s, "fum_rec") * 2 +
+    n(s, "safe") * 2 +
+    n(s, "blk_kick") * 2 +
+    n(s, "def_td") * 6 +
+    n(s, "def_st_td") * 6 +
+    pointsAllowedScore(n(s, "pts_allow"))
+  );
+}
+
+export type Position = "QB" | "RB" | "WR" | "TE" | "K" | "DEF";
+
+export function playerPoints(position: Position, s: RawStats | undefined): number {
+  if (!s) return 0;
+  const pts = position === "K" ? kickerPoints(s) : position === "DEF" ? defensePoints(s) : offensePoints(s);
+  return Math.round(pts * 100) / 100;
+}
