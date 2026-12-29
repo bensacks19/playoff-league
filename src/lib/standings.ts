@@ -3,7 +3,14 @@ import { fetchRoundGames, fetchRoundStats, ROUNDS, type Game } from "./nfl";
 import { playerPoints, type Position } from "./scoring";
 
 export type LeaguePlayer = { id: string; name: string; position: Position; nflTeam: string; price: number };
-export type LeagueTeam = { id: string; name: string; owner: string; players: LeaguePlayer[] };
+export type LeagueTeam = {
+  id: string;
+  name: string;
+  owner: string;
+  players: LeaguePlayer[];
+  /** Released before rosters locked: their price stays spent, they never score. */
+  dropped?: Array<{ name: string; price: number }>;
+};
 export type League = {
   name: string;
   season: number;
@@ -35,6 +42,10 @@ export type TeamLine = {
   rounds: number[];
   players: PlayerLine[];
   alive: number;
+  /** Draft prices of the players still alive. */
+  dollarsLeft: number;
+  /** Everything spent at the auction, dropped players included. */
+  spent: number;
   live: number;
   rank: number;
 };
@@ -93,6 +104,8 @@ export async function loadBoard(): Promise<Board> {
       total: round2(players.reduce((s, p) => s + p.total, 0)),
       rounds: ROUNDS.map((_, i) => round2(players.reduce((s, p) => s + p.rounds[i].points, 0))),
       alive: players.filter((p) => !p.eliminated).length,
+      dollarsLeft: players.filter((p) => !p.eliminated).reduce((s, p) => s + p.price, 0),
+      spent: [...team.players, ...(team.dropped ?? [])].reduce((s, p) => s + p.price, 0),
       live: players.filter((p) => p.live).length,
       rank: 0,
     };

@@ -1,7 +1,6 @@
 {
   "name": "Playoff League",
   "season": 2025,
-  "demo": true,
   "payouts": [
     700,
     400,
@@ -10,175 +9,35 @@
   "teams": [
     {
       "id": "t1",
-      "name": "Gridiron Gang",
-      "owner": "Owner 1",
+      "name": "Bones",
+      "owner": "",
       "players": [
         {
-          "id": "9758",
-          "name": "C.J. Stroud",
+          "id": "4984",
+          "name": "Josh Allen",
           "position": "QB",
-          "nflTeam": "HOU",
-          "price": 5
+          "nflTeam": "BUF",
+          "price": 45
         },
         {
-          "id": "8151",
-          "name": "Kenneth Walker III",
+          "id": "9225",
+          "name": "Tank Bigsby",
           "position": "RB",
-          "nflTeam": "SEA",
-          "price": 18
-        },
-        {
-          "id": "8228",
-          "name": "Jaylen Warren",
-          "position": "RB",
-          "nflTeam": "PIT",
-          "price": 1
-        },
-        {
-          "id": "9504",
-          "name": "Kayshon Boutte",
-          "position": "WR",
-          "nflTeam": "NE",
-          "price": 7
-        },
-        {
-          "id": "12517",
-          "name": "Colston Loveland",
-          "position": "TE",
-          "nflTeam": "CHI",
-          "price": 7
-        },
-        {
-          "id": "11620",
-          "name": "Rome Odunze",
-          "position": "WR",
-          "nflTeam": "CHI",
-          "price": 3
-        },
-        {
-          "id": "12492",
-          "name": "Pat Bryant",
-          "position": "WR",
-          "nflTeam": "DEN",
-          "price": 1
-        },
-        {
-          "id": "3451",
-          "name": "Ka'imi Fairbairn",
-          "position": "K",
-          "nflTeam": "HOU",
-          "price": 5
-        },
-        {
-          "id": "PIT",
-          "name": "PIT D/ST",
-          "position": "DEF",
-          "nflTeam": "PIT",
-          "price": 3
-        }
-      ]
-    },
-    {
-      "id": "t2",
-      "name": "Blitz Boys",
-      "owner": "Owner 2",
-      "players": [
-        {
-          "id": "11564",
-          "name": "Drake Maye",
-          "position": "QB",
-          "nflTeam": "NE",
-          "price": 17
-        },
-        {
-          "id": "11586",
-          "name": "Blake Corum",
-          "position": "RB",
-          "nflTeam": "LAR",
-          "price": 5
-        },
-        {
-          "id": "12490",
-          "name": "Bhayshul Tuten",
-          "position": "RB",
-          "nflTeam": "JAX",
-          "price": 1
-        },
-        {
-          "id": "9494",
-          "name": "Marvin Mims Jr.",
-          "position": "WR",
-          "nflTeam": "DEN",
-          "price": 7
-        },
-        {
-          "id": "9501",
-          "name": "DeMario Douglas",
-          "position": "WR",
-          "nflTeam": "NE",
-          "price": 5
-        },
-        {
-          "id": "7525",
-          "name": "DeVonta Smith",
-          "position": "WR",
           "nflTeam": "PHI",
           "price": 3
         },
         {
-          "id": "5917",
-          "name": "Mecole Hardman Jr.",
+          "id": "6039",
+          "name": "Ty Johnson",
+          "position": "RB",
+          "nflTeam": "BUF",
+          "price": 6
+        },
+        {
+          "id": "8134",
+          "name": "Khalil Shakir",
           "position": "WR",
           "nflTeam": "BUF",
-          "price": 2
-        },
-        {
-          "id": "17",
-          "name": "Matt Prater",
-          "position": "K",
-          "nflTeam": "BUF",
-          "price": 7
-        },
-        {
-          "id": "LAC",
-          "name": "LAC D/ST",
-          "position": "DEF",
-          "nflTeam": "LAC",
-          "price": 3
-        }
-      ]
-    },
-    {
-      "id": "t3",
-      "name": "Red Zone",
-      "owner": "Owner 3",
-      "players": [
-        {
-          "id": "6904",
-          "name": "Jalen Hurts",
-          "position": "QB",
-          "nflTeam": "PHI",
-          "price": 3
-        },
-        {
-          "id": "11647",
-          "name": "Kimani Vidal",
-          "position": "RB",
-          "nflTeam": "LAC",
-          "price": 2
-        },
-        {
-          "id": "12467",
-          "name": "Jordan James",
-          "position": "RB",
-          "nflTeam": "SF",
-          "price": 1
-        },
-        {
-          "id": "9493",
-          "name": "Puka Nacua",
-          "position": "WR",
-          "nflTeam": "LAR",
           "price": 16
         },
         {
@@ -186,126 +45,62 @@
           "name": "Dalton Kincaid",
           "position": "TE",
           "nflTeam": "BUF",
-          "price": 7
+          "price": 11
         },
         {
-          "id": "6865",
-          "name": "Colby Parkinson",
-          "position": "TE",
-          "nflTeam": "LAR",
-          "price": 6
-        },
-        {
-          "id": "8676",
-          "name": "Rashid Shaheed",
+          "id": "4039",
+          "name": "Cooper Kupp",
           "position": "WR",
           "nflTeam": "SEA",
-          "price": 4
-        },
-        {
-          "id": "2020",
-          "name": "Cairo Santos",
-          "position": "K",
-          "nflTeam": "CHI",
-          "price": 5
-        },
-        {
-          "id": "CHI",
-          "name": "CHI D/ST",
-          "position": "DEF",
-          "nflTeam": "CHI",
-          "price": 3
-        }
-      ]
-    },
-    {
-      "id": "t4",
-      "name": "Hail Marys",
-      "owner": "Owner 4",
-      "players": [
-        {
-          "id": "421",
-          "name": "Matthew Stafford",
-          "position": "QB",
-          "nflTeam": "LAR",
-          "price": 15
-        },
-        {
-          "id": "7594",
-          "name": "Chuba Hubbard",
-          "position": "RB",
-          "nflTeam": "CAR",
-          "price": 5
-        },
-        {
-          "id": "4988",
-          "name": "Nick Chubb",
-          "position": "RB",
-          "nflTeam": "HOU",
           "price": 2
         },
         {
-          "id": "8134",
-          "name": "Khalil Shakir",
+          "id": "7670",
+          "name": "Joshua Palmer",
           "position": "WR",
           "nflTeam": "BUF",
-          "price": 6
+          "price": 5
         },
         {
-          "id": "5022",
-          "name": "Dallas Goedert",
-          "position": "TE",
+          "id": "4195",
+          "name": "Jake Elliott",
+          "position": "K",
           "nflTeam": "PHI",
-          "price": 4
+          "price": 2
         },
         {
-          "id": "8167",
-          "name": "Christian Watson",
-          "position": "WR",
-          "nflTeam": "GB",
-          "price": 3
-        },
-        {
-          "id": "6826",
-          "name": "Cole Kmet",
-          "position": "TE",
-          "nflTeam": "CHI",
-          "price": 3
-        },
-        {
-          "id": "12015",
-          "name": "Harrison Mevis",
-          "position": "K",
-          "nflTeam": "LAR",
-          "price": 7
-        },
-        {
-          "id": "BUF",
-          "name": "BUF D/ST",
+          "id": "NE",
+          "name": "Patriots D/ST",
           "position": "DEF",
-          "nflTeam": "BUF",
+          "nflTeam": "NE",
+          "price": 8
+        }
+      ],
+      "dropped": [
+        {
+          "name": "Bears D/ST",
           "price": 2
         }
       ]
     },
     {
-      "id": "t5",
-      "name": "Pick Six",
-      "owner": "Owner 5",
+      "id": "t2",
+      "name": "Cerone",
+      "owner": "",
       "players": [
         {
-          "id": "4984",
-          "name": "Josh Allen",
+          "id": "11560",
+          "name": "Caleb Williams",
           "position": "QB",
-          "nflTeam": "BUF",
-          "price": 14
+          "nflTeam": "CHI",
+          "price": 8
         },
         {
-          "id": "8138",
-          "name": "James Cook III",
+          "id": "12529",
+          "name": "TreVeyon Henderson",
           "position": "RB",
-          "nflTeam": "BUF",
-          "price": 5
+          "nflTeam": "NE",
+          "price": 18
         },
         {
           "id": "11439",
@@ -315,31 +110,599 @@
           "price": 1
         },
         {
-          "id": "4039",
-          "name": "Cooper Kupp",
+          "id": "2449",
+          "name": "Stefon Diggs",
           "position": "WR",
-          "nflTeam": "SEA",
+          "nflTeam": "NE",
+          "price": 21
+        },
+        {
+          "id": "2133",
+          "name": "Davante Adams",
+          "position": "WR",
+          "nflTeam": "LAR",
+          "price": 32
+        },
+        {
+          "id": "12484",
+          "name": "Jayden Higgins",
+          "position": "WR",
+          "nflTeam": "HOU",
           "price": 7
         },
         {
-          "id": "5938",
-          "name": "Lil'Jordan Humphrey",
+          "id": "2197",
+          "name": "Brandin Cooks",
           "position": "WR",
+          "nflTeam": "BUF",
+          "price": 6
+        },
+        {
+          "id": "2020",
+          "name": "Cairo Santos",
+          "position": "K",
+          "nflTeam": "CHI",
+          "price": 2
+        },
+        {
+          "id": "DEN",
+          "name": "Broncos D/ST",
+          "position": "DEF",
+          "nflTeam": "DEN",
+          "price": 5
+        }
+      ],
+      "dropped": []
+    },
+    {
+      "id": "t3",
+      "name": "Charlie",
+      "owner": "",
+      "players": [
+        {
+          "id": "6804",
+          "name": "Jordan Love",
+          "position": "QB",
+          "nflTeam": "GB",
+          "price": 1
+        },
+        {
+          "id": "4866",
+          "name": "Saquon Barkley",
+          "position": "RB",
+          "nflTeam": "PHI",
+          "price": 30
+        },
+        {
+          "id": "7567",
+          "name": "Kenny Gainwell",
+          "position": "RB",
+          "nflTeam": "PIT",
+          "price": 8
+        },
+        {
+          "id": "7525",
+          "name": "DeVonta Smith",
+          "position": "WR",
+          "nflTeam": "PHI",
+          "price": 18
+        },
+        {
+          "id": "9480",
+          "name": "Brenton Strange",
+          "position": "TE",
+          "nflTeam": "JAX",
+          "price": 8
+        },
+        {
+          "id": "5947",
+          "name": "Jakobi Meyers",
+          "position": "WR",
+          "nflTeam": "JAX",
+          "price": 15
+        },
+        {
+          "id": "9487",
+          "name": "Parker Washington",
+          "position": "WR",
+          "nflTeam": "JAX",
+          "price": 10
+        },
+        {
+          "id": "3678",
+          "name": "Wil Lutz",
+          "position": "K",
           "nflTeam": "DEN",
           "price": 3
+        },
+        {
+          "id": "PHI",
+          "name": "Eagles D/ST",
+          "position": "DEF",
+          "nflTeam": "PHI",
+          "price": 7
+        }
+      ],
+      "dropped": []
+    },
+    {
+      "id": "t4",
+      "name": "Chuck",
+      "owner": "",
+      "players": [
+        {
+          "id": "6797",
+          "name": "Justin Herbert",
+          "position": "QB",
+          "nflTeam": "LAC",
+          "price": 4
+        },
+        {
+          "id": "8151",
+          "name": "Kenneth Walker III",
+          "position": "RB",
+          "nflTeam": "SEA",
+          "price": 15
+        },
+        {
+          "id": "6790",
+          "name": "D'Andre Swift",
+          "position": "RB",
+          "nflTeam": "CHI",
+          "price": 17
+        },
+        {
+          "id": "5022",
+          "name": "Dallas Goedert",
+          "position": "TE",
+          "nflTeam": "PHI",
+          "price": 13
+        },
+        {
+          "id": "4217",
+          "name": "George Kittle",
+          "position": "TE",
+          "nflTeam": "SF",
+          "price": 8
         },
         {
           "id": "12526",
           "name": "Tetairoa McMillan",
           "position": "WR",
           "nflTeam": "CAR",
+          "price": 9
+        },
+        {
+          "id": "5846",
+          "name": "DK Metcalf",
+          "position": "WR",
+          "nflTeam": "PIT",
+          "price": 14
+        },
+        {
+          "id": "3451",
+          "name": "Ka'imi Fairbairn",
+          "position": "K",
+          "nflTeam": "HOU",
+          "price": 7
+        },
+        {
+          "id": "SEA",
+          "name": "Seahawks D/ST",
+          "position": "DEF",
+          "nflTeam": "SEA",
+          "price": 10
+        }
+      ],
+      "dropped": []
+    },
+    {
+      "id": "t5",
+      "name": "Eich",
+      "owner": "",
+      "players": [
+        {
+          "id": "11563",
+          "name": "Bo Nix",
+          "position": "QB",
+          "nflTeam": "DEN",
+          "price": 17
+        },
+        {
+          "id": "8138",
+          "name": "James Cook III",
+          "position": "RB",
+          "nflTeam": "BUF",
+          "price": 43
+        },
+        {
+          "id": "12534",
+          "name": "Kyle Monangai",
+          "position": "RB",
+          "nflTeam": "CHI",
+          "price": 12
+        },
+        {
+          "id": "8167",
+          "name": "Christian Watson",
+          "position": "WR",
+          "nflTeam": "GB",
+          "price": 8
+        },
+        {
+          "id": "7049",
+          "name": "Jauan Jennings",
+          "position": "WR",
+          "nflTeam": "SF",
+          "price": 9
+        },
+        {
+          "id": "1479",
+          "name": "Keenan Allen",
+          "position": "WR",
+          "nflTeam": "LAC",
+          "price": 5
+        },
+        {
+          "id": "10222",
+          "name": "Jayden Reed",
+          "position": "WR",
+          "nflTeam": "GB",
           "price": 3
         },
         {
-          "id": "8698",
-          "name": "Jake Tonges",
+          "id": "8259",
+          "name": "Cameron Dicker",
+          "position": "K",
+          "nflTeam": "LAC",
+          "price": 1
+        },
+        {
+          "id": "JAX",
+          "name": "Jaguars D/ST",
+          "position": "DEF",
+          "nflTeam": "JAX",
+          "price": 2
+        }
+      ],
+      "dropped": []
+    },
+    {
+      "id": "t6",
+      "name": "Bince/Packman",
+      "owner": "",
+      "players": [
+        {
+          "id": "11564",
+          "name": "Drake Maye",
+          "position": "QB",
+          "nflTeam": "NE",
+          "price": 31
+        },
+        {
+          "id": "7021",
+          "name": "Rico Dowdle",
+          "position": "RB",
+          "nflTeam": "CAR",
+          "price": 1
+        },
+        {
+          "id": "11575",
+          "name": "Ray Davis",
+          "position": "RB",
+          "nflTeam": "BUF",
+          "price": 1
+        },
+        {
+          "id": "9488",
+          "name": "Jaxon Smith-Njigba",
+          "position": "WR",
+          "nflTeam": "SEA",
+          "price": 37
+        },
+        {
+          "id": "12487",
+          "name": "Terrance Ferguson",
           "position": "TE",
+          "nflTeam": "LAR",
+          "price": 6
+        },
+        {
+          "id": "3214",
+          "name": "Hunter Henry",
+          "position": "TE",
+          "nflTeam": "NE",
+          "price": 14
+        },
+        {
+          "id": "8676",
+          "name": "Rashid Shaheed",
+          "position": "WR",
+          "nflTeam": "SEA",
+          "price": 8
+        },
+        {
+          "id": "5189",
+          "name": "Eddy Pineiro",
+          "position": "K",
           "nflTeam": "SF",
+          "price": 1
+        },
+        {
+          "id": "PIT",
+          "name": "Steelers D/ST",
+          "position": "DEF",
+          "nflTeam": "PIT",
+          "price": 1
+        }
+      ],
+      "dropped": []
+    },
+    {
+      "id": "t7",
+      "name": "Luke",
+      "owner": "",
+      "players": [
+        {
+          "id": "421",
+          "name": "Matthew Stafford",
+          "position": "QB",
+          "nflTeam": "LAR",
+          "price": 46
+        },
+        {
+          "id": "11586",
+          "name": "Blake Corum",
+          "position": "RB",
+          "nflTeam": "LAR",
+          "price": 17
+        },
+        {
+          "id": "8228",
+          "name": "Jaylen Warren",
+          "position": "RB",
+          "nflTeam": "PIT",
+          "price": 3
+        },
+        {
+          "id": "6865",
+          "name": "Colby Parkinson",
+          "position": "TE",
+          "nflTeam": "LAR",
+          "price": 7
+        },
+        {
+          "id": "12517",
+          "name": "Colston Loveland",
+          "position": "TE",
+          "nflTeam": "CHI",
+          "price": 10
+        },
+        {
+          "id": "3271",
+          "name": "Tyler Higbee",
+          "position": "TE",
+          "nflTeam": "LAR",
+          "price": 10
+        },
+        {
+          "id": "11637",
+          "name": "Keon Coleman",
+          "position": "WR",
+          "nflTeam": "BUF",
+          "price": 3
+        },
+        {
+          "id": "1945",
+          "name": "Chris Boswell",
+          "position": "K",
+          "nflTeam": "PIT",
+          "price": 1
+        },
+        {
+          "id": "BUF",
+          "name": "Bills D/ST",
+          "position": "DEF",
+          "nflTeam": "BUF",
+          "price": 3
+        }
+      ],
+      "dropped": []
+    },
+    {
+      "id": "t8",
+      "name": "Marshall",
+      "owner": "",
+      "players": [
+        {
+          "id": "7523",
+          "name": "Trevor Lawrence",
+          "position": "QB",
+          "nflTeam": "JAX",
+          "price": 5
+        },
+        {
+          "id": "7543",
+          "name": "Travis Etienne Jr.",
+          "position": "RB",
+          "nflTeam": "JAX",
+          "price": 20
+        },
+        {
+          "id": "7611",
+          "name": "Rhamondre Stevenson",
+          "position": "RB",
+          "nflTeam": "NE",
+          "price": 16
+        },
+        {
+          "id": "5859",
+          "name": "A.J. Brown",
+          "position": "WR",
+          "nflTeam": "PHI",
+          "price": 22
+        },
+        {
+          "id": "4983",
+          "name": "DJ Moore",
+          "position": "WR",
+          "nflTeam": "CHI",
+          "price": 10
+        },
+        {
+          "id": "11631",
+          "name": "Brian Thomas Jr.",
+          "position": "WR",
+          "nflTeam": "JAX",
+          "price": 8
+        },
+        {
+          "id": "11603",
+          "name": "AJ Barner",
+          "position": "TE",
+          "nflTeam": "SEA",
+          "price": 8
+        },
+        {
+          "id": "11786",
+          "name": "Cam Little",
+          "position": "K",
+          "nflTeam": "JAX",
+          "price": 2
+        },
+        {
+          "id": "HOU",
+          "name": "Texans D/ST",
+          "position": "DEF",
+          "nflTeam": "HOU",
+          "price": 9
+        }
+      ],
+      "dropped": []
+    },
+    {
+      "id": "t9",
+      "name": "Hoeler",
+      "owner": "",
+      "players": [
+        {
+          "id": "6904",
+          "name": "Jalen Hurts",
+          "position": "QB",
+          "nflTeam": "PHI",
+          "price": 36
+        },
+        {
+          "id": "12489",
+          "name": "RJ Harvey",
+          "position": "RB",
+          "nflTeam": "DEN",
+          "price": 25
+        },
+        {
+          "id": "9753",
+          "name": "Zach Charbonnet",
+          "position": "RB",
+          "nflTeam": "SEA",
+          "price": 19
+        },
+        {
+          "id": "8121",
+          "name": "Romeo Doubs",
+          "position": "WR",
+          "nflTeam": "GB",
+          "price": 8
+        },
+        {
+          "id": "11638",
+          "name": "Ricky Pearsall",
+          "position": "WR",
+          "nflTeam": "SF",
+          "price": 3
+        },
+        {
+          "id": "5906",
+          "name": "Dawson Knox",
+          "position": "TE",
+          "nflTeam": "BUF",
+          "price": 5
+        },
+        {
+          "id": "11627",
+          "name": "Troy Franklin",
+          "position": "WR",
+          "nflTeam": "DEN",
+          "price": 1
+        },
+        {
+          "id": "17",
+          "name": "Matt Prater",
+          "position": "K",
+          "nflTeam": "BUF",
+          "price": 1
+        },
+        {
+          "id": "CHI",
+          "name": "Bears D/ST",
+          "position": "DEF",
+          "nflTeam": "CHI",
+          "price": 1
+        }
+      ],
+      "dropped": []
+    },
+    {
+      "id": "t10",
+      "name": "Piperis",
+      "owner": "",
+      "players": [
+        {
+          "id": "8183",
+          "name": "Brock Purdy",
+          "position": "QB",
+          "nflTeam": "SF",
+          "price": 11
+        },
+        {
+          "id": "4034",
+          "name": "Christian McCaffrey",
+          "position": "RB",
+          "nflTeam": "SF",
+          "price": 39
+        },
+        {
+          "id": "5850",
+          "name": "Josh Jacobs",
+          "position": "RB",
+          "nflTeam": "GB",
+          "price": 16
+        },
+        {
+          "id": "12519",
+          "name": "Luther Burden III",
+          "position": "WR",
+          "nflTeam": "CHI",
+          "price": 8
+        },
+        {
+          "id": "11635",
+          "name": "Ladd McConkey",
+          "position": "WR",
+          "nflTeam": "LAC",
+          "price": 8
+        },
+        {
+          "id": "5001",
+          "name": "Dalton Schultz",
+          "position": "TE",
+          "nflTeam": "HOU",
+          "price": 9
+        },
+        {
+          "id": "11646",
+          "name": "Jalen Coker",
+          "position": "WR",
+          "nflTeam": "CAR",
           "price": 2
         },
         {
@@ -350,503 +713,161 @@
           "price": 4
         },
         {
-          "id": "DEN",
-          "name": "DEN D/ST",
-          "position": "DEF",
-          "nflTeam": "DEN",
-          "price": 6
-        }
-      ]
-    },
-    {
-      "id": "t6",
-      "name": "Two Minute Drill",
-      "owner": "Owner 6",
-      "players": [
-        {
-          "id": "8183",
-          "name": "Brock Purdy",
-          "position": "QB",
-          "nflTeam": "SF",
-          "price": 6
-        },
-        {
-          "id": "8150",
-          "name": "Kyren Williams",
-          "position": "RB",
-          "nflTeam": "LAR",
-          "price": 13
-        },
-        {
-          "id": "12474",
-          "name": "Woody Marks",
-          "position": "RB",
-          "nflTeam": "HOU",
-          "price": 5
-        },
-        {
-          "id": "4983",
-          "name": "DJ Moore",
-          "position": "WR",
-          "nflTeam": "CHI",
-          "price": 7
-        },
-        {
-          "id": "5045",
-          "name": "Courtland Sutton",
-          "position": "WR",
-          "nflTeam": "DEN",
-          "price": 4
-        },
-        {
-          "id": "3271",
-          "name": "Tyler Higbee",
-          "position": "TE",
-          "nflTeam": "LAR",
-          "price": 3
-        },
-        {
-          "id": "5001",
-          "name": "Dalton Schultz",
-          "position": "TE",
-          "nflTeam": "HOU",
-          "price": 2
-        },
-        {
-          "id": "1945",
-          "name": "Chris Boswell",
-          "position": "K",
-          "nflTeam": "PIT",
-          "price": 2
-        },
-        {
-          "id": "LAR",
-          "name": "LAR D/ST",
-          "position": "DEF",
-          "nflTeam": "LAR",
-          "price": 3
-        }
-      ]
-    },
-    {
-      "id": "t7",
-      "name": "Goal Line",
-      "owner": "Owner 7",
-      "players": [
-        {
-          "id": "11563",
-          "name": "Bo Nix",
-          "position": "QB",
-          "nflTeam": "DEN",
-          "price": 6
-        },
-        {
-          "id": "7543",
-          "name": "Travis Etienne Jr.",
-          "position": "RB",
-          "nflTeam": "JAX",
-          "price": 5
-        },
-        {
-          "id": "12489",
-          "name": "RJ Harvey",
-          "position": "RB",
-          "nflTeam": "DEN",
-          "price": 4
-        },
-        {
-          "id": "2133",
-          "name": "Davante Adams",
-          "position": "WR",
-          "nflTeam": "LAR",
-          "price": 8
-        },
-        {
-          "id": "11637",
-          "name": "Keon Coleman",
-          "position": "WR",
-          "nflTeam": "BUF",
-          "price": 3
-        },
-        {
-          "id": "2197",
-          "name": "Brandin Cooks",
-          "position": "WR",
-          "nflTeam": "BUF",
-          "price": 3
-        },
-        {
-          "id": "6271",
-          "name": "Olamide Zaccheaus",
-          "position": "WR",
-          "nflTeam": "CHI",
-          "price": 2
-        },
-        {
-          "id": "11786",
-          "name": "Cam Little",
-          "position": "K",
-          "nflTeam": "JAX",
-          "price": 2
-        },
-        {
-          "id": "NE",
-          "name": "NE D/ST",
-          "position": "DEF",
-          "nflTeam": "NE",
-          "price": 13
-        }
-      ]
-    },
-    {
-      "id": "t8",
-      "name": "Fourth & Long",
-      "owner": "Owner 8",
-      "players": [
-        {
-          "id": "6804",
-          "name": "Jordan Love",
-          "position": "QB",
-          "nflTeam": "GB",
-          "price": 8
-        },
-        {
-          "id": "5850",
-          "name": "Josh Jacobs",
-          "position": "RB",
-          "nflTeam": "GB",
-          "price": 2
-        },
-        {
-          "id": "11370",
-          "name": "Chris Brooks",
-          "position": "RB",
-          "nflTeam": "GB",
-          "price": 1
-        },
-        {
-          "id": "2449",
-          "name": "Stefon Diggs",
-          "position": "WR",
-          "nflTeam": "NE",
-          "price": 6
-        },
-        {
-          "id": "9487",
-          "name": "Parker Washington",
-          "position": "WR",
-          "nflTeam": "JAX",
-          "price": 5
-        },
-        {
-          "id": "12501",
-          "name": "Matthew Golden",
-          "position": "WR",
-          "nflTeam": "GB",
-          "price": 4
-        },
-        {
-          "id": "10867",
-          "name": "Jake Bobo",
-          "position": "WR",
-          "nflTeam": "SEA",
-          "price": 3
-        },
-        {
-          "id": "5189",
-          "name": "Eddy Pineiro",
-          "position": "K",
-          "nflTeam": "SF",
-          "price": 3
-        },
-        {
-          "id": "SEA",
-          "name": "SEA D/ST",
-          "position": "DEF",
-          "nflTeam": "SEA",
-          "price": 13
-        }
-      ]
-    },
-    {
-      "id": "t9",
-      "name": "Audible",
-      "owner": "Owner 9",
-      "players": [
-        {
-          "id": "4943",
-          "name": "Sam Darnold",
-          "position": "QB",
-          "nflTeam": "SEA",
-          "price": 12
-        },
-        {
-          "id": "12529",
-          "name": "TreVeyon Henderson",
-          "position": "RB",
-          "nflTeam": "NE",
-          "price": 3
-        },
-        {
-          "id": "12048",
-          "name": "George Holani",
-          "position": "RB",
-          "nflTeam": "SEA",
-          "price": 2
-        },
-        {
-          "id": "4950",
-          "name": "Christian Kirk",
-          "position": "WR",
-          "nflTeam": "HOU",
-          "price": 8
-        },
-        {
-          "id": "11646",
-          "name": "Jalen Coker",
-          "position": "WR",
-          "nflTeam": "CAR",
-          "price": 6
-        },
-        {
-          "id": "3286",
-          "name": "Demarcus Robinson",
-          "position": "WR",
-          "nflTeam": "SF",
-          "price": 5
-        },
-        {
-          "id": "10218",
-          "name": "Xavier Hutchinson",
-          "position": "WR",
-          "nflTeam": "HOU",
-          "price": 2
-        },
-        {
-          "id": "3678",
-          "name": "Wil Lutz",
-          "position": "K",
-          "nflTeam": "DEN",
-          "price": 4
-        },
-        {
-          "id": "PHI",
-          "name": "PHI D/ST",
-          "position": "DEF",
-          "nflTeam": "PHI",
-          "price": 2
-        }
-      ]
-    },
-    {
-      "id": "t10",
-      "name": "Play Action",
-      "owner": "Owner 10",
-      "players": [
-        {
-          "id": "7523",
-          "name": "Trevor Lawrence",
-          "position": "QB",
-          "nflTeam": "JAX",
-          "price": 5
-        },
-        {
-          "id": "7611",
-          "name": "Rhamondre Stevenson",
-          "position": "RB",
-          "nflTeam": "NE",
-          "price": 12
-        },
-        {
-          "id": "4034",
-          "name": "Christian McCaffrey",
-          "position": "RB",
-          "nflTeam": "SF",
-          "price": 9
-        },
-        {
-          "id": "8121",
-          "name": "Romeo Doubs",
-          "position": "WR",
-          "nflTeam": "GB",
-          "price": 6
-        },
-        {
-          "id": "11603",
-          "name": "AJ Barner",
-          "position": "TE",
-          "nflTeam": "SEA",
-          "price": 4
-        },
-        {
-          "id": "7049",
-          "name": "Jauan Jennings",
-          "position": "WR",
-          "nflTeam": "SF",
-          "price": 3
-        },
-        {
-          "id": "5906",
-          "name": "Dawson Knox",
-          "position": "TE",
-          "nflTeam": "BUF",
-          "price": 2
-        },
-        {
-          "id": "4195",
-          "name": "Jake Elliott",
-          "position": "K",
-          "nflTeam": "PHI",
-          "price": 2
-        },
-        {
           "id": "GB",
-          "name": "GB D/ST",
+          "name": "Packers D/ST",
           "position": "DEF",
           "nflTeam": "GB",
+          "price": 2
+        }
+      ],
+      "dropped": [
+        {
+          "name": "Jordan Love",
           "price": 1
         }
       ]
     },
     {
       "id": "t11",
-      "name": "Shotgun",
-      "owner": "Owner 11",
+      "name": "Padraig",
+      "owner": "",
       "players": [
         {
-          "id": "9228",
-          "name": "Bryce Young",
+          "id": "9758",
+          "name": "C.J. Stroud",
           "position": "QB",
-          "nflTeam": "CAR",
-          "price": 5
-        },
-        {
-          "id": "6790",
-          "name": "D'Andre Swift",
-          "position": "RB",
-          "nflTeam": "CHI",
-          "price": 6
-        },
-        {
-          "id": "4866",
-          "name": "Saquon Barkley",
-          "position": "RB",
-          "nflTeam": "PHI",
-          "price": 4
-        },
-        {
-          "id": "10222",
-          "name": "Jayden Reed",
-          "position": "WR",
-          "nflTeam": "GB",
+          "nflTeam": "HOU",
           "price": 3
         },
         {
-          "id": "12519",
-          "name": "Luther Burden III",
+          "id": "8150",
+          "name": "Kyren Williams",
+          "position": "RB",
+          "nflTeam": "LAR",
+          "price": 29
+        },
+        {
+          "id": "12474",
+          "name": "Woody Marks",
+          "position": "RB",
+          "nflTeam": "HOU",
+          "price": 16
+        },
+        {
+          "id": "7569",
+          "name": "Nico Collins",
+          "position": "WR",
+          "nflTeam": "HOU",
+          "price": 24
+        },
+        {
+          "id": "11620",
+          "name": "Rome Odunze",
           "position": "WR",
           "nflTeam": "CHI",
-          "price": 2
+          "price": 8
         },
         {
-          "id": "11631",
-          "name": "Brian Thomas Jr.",
-          "position": "WR",
-          "nflTeam": "JAX",
-          "price": 2
-        },
-        {
-          "id": "5846",
-          "name": "DK Metcalf",
-          "position": "WR",
-          "nflTeam": "PIT",
+          "id": "12493",
+          "name": "Oronde Gadsden",
+          "position": "TE",
+          "nflTeam": "LAC",
           "price": 1
+        },
+        {
+          "id": "6826",
+          "name": "Cole Kmet",
+          "position": "TE",
+          "nflTeam": "CHI",
+          "price": 1
+        },
+        {
+          "id": "12015",
+          "name": "Harrison Mevis",
+          "position": "K",
+          "nflTeam": "LAR",
+          "price": 9
+        },
+        {
+          "id": "LAR",
+          "name": "Rams D/ST",
+          "position": "DEF",
+          "nflTeam": "LAR",
+          "price": 10
+        }
+      ],
+      "dropped": []
+    },
+    {
+      "id": "t12",
+      "name": "Russell",
+      "owner": "",
+      "players": [
+        {
+          "id": "4943",
+          "name": "Sam Darnold",
+          "position": "QB",
+          "nflTeam": "SEA",
+          "price": 9
+        },
+        {
+          "id": "12507",
+          "name": "Omarion Hampton",
+          "position": "RB",
+          "nflTeam": "LAC",
+          "price": 12
+        },
+        {
+          "id": "12490",
+          "name": "Bhayshul Tuten",
+          "position": "RB",
+          "nflTeam": "JAX",
+          "price": 3
+        },
+        {
+          "id": "9493",
+          "name": "Puka Nacua",
+          "position": "WR",
+          "nflTeam": "LAR",
+          "price": 44
+        },
+        {
+          "id": "5045",
+          "name": "Courtland Sutton",
+          "position": "WR",
+          "nflTeam": "DEN",
+          "price": 16
+        },
+        {
+          "id": "9754",
+          "name": "Quentin Johnston",
+          "position": "WR",
+          "nflTeam": "LAC",
+          "price": 3
+        },
+        {
+          "id": "9504",
+          "name": "Kayshon Boutte",
+          "position": "WR",
+          "nflTeam": "NE",
+          "price": 4
         },
         {
           "id": "2747",
           "name": "Jason Myers",
           "position": "K",
           "nflTeam": "SEA",
-          "price": 9
+          "price": 8
         },
         {
-          "id": "HOU",
-          "name": "HOU D/ST",
+          "id": "LAC",
+          "name": "Chargers D/ST",
           "position": "DEF",
-          "nflTeam": "HOU",
-          "price": 11
-        }
-      ]
-    },
-    {
-      "id": "t12",
-      "name": "Hurry Up",
-      "owner": "Owner 12",
-      "players": [
-        {
-          "id": "11560",
-          "name": "Caleb Williams",
-          "position": "QB",
-          "nflTeam": "CHI",
-          "price": 11
-        },
-        {
-          "id": "12534",
-          "name": "Kyle Monangai",
-          "position": "RB",
-          "nflTeam": "CHI",
-          "price": 4
-        },
-        {
-          "id": "7567",
-          "name": "Kenny Gainwell",
-          "position": "RB",
-          "nflTeam": "PIT",
-          "price": 2
-        },
-        {
-          "id": "9488",
-          "name": "Jaxon Smith-Njigba",
-          "position": "WR",
-          "nflTeam": "SEA",
-          "price": 10
-        },
-        {
-          "id": "4177",
-          "name": "Mack Hollins",
-          "position": "WR",
-          "nflTeam": "NE",
-          "price": 5
-        },
-        {
-          "id": "3214",
-          "name": "Hunter Henry",
-          "position": "TE",
-          "nflTeam": "NE",
-          "price": 5
-        },
-        {
-          "id": "12484",
-          "name": "Jayden Higgins",
-          "position": "WR",
-          "nflTeam": "HOU",
-          "price": 4
-        },
-        {
-          "id": "12961",
-          "name": "Ryan Fitzgerald",
-          "position": "K",
-          "nflTeam": "CAR",
-          "price": 2
-        },
-        {
-          "id": "CAR",
-          "name": "CAR D/ST",
-          "position": "DEF",
-          "nflTeam": "CAR",
+          "nflTeam": "LAC",
           "price": 1
         }
-      ]
+      ],
+      "dropped": []
     }
   ]
 }

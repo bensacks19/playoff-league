@@ -60,6 +60,9 @@ export async function Board() {
                 <th className="border-b border-slate-800 px-2 py-2 text-right font-medium" title="Players whose NFL team is still alive">
                   Left
                 </th>
+                <th className="border-b border-slate-800 px-2 py-2 text-right font-medium" title="Draft prices of the players still alive">
+                  $ Left
+                </th>
                 <th className="hidden border-b border-slate-800 px-3 py-2 text-right font-medium sm:table-cell">Payout</th>
               </tr>
             </thead>
@@ -86,6 +89,10 @@ export async function Board() {
                     <span className={t.alive === 0 ? "text-slate-600" : "text-slate-200"}>{t.alive}</span>
                     <span className="text-slate-600">/{t.players.length}</span>
                     {t.live > 0 && <div className="text-[10px] text-emerald-400">{t.live} playing</div>}
+                  </td>
+                  <td className="border-b border-slate-800/60 px-2 py-2 text-right text-xs tabular-nums">
+                    <span className={t.dollarsLeft === 0 ? "text-slate-600" : "text-amber-300"}>${t.dollarsLeft}</span>
+                    <span className="text-slate-600">/{t.spent}</span>
                   </td>
                   <td className="hidden border-b border-slate-800/60 px-3 py-2 text-right text-xs tabular-nums text-emerald-400/80 sm:table-cell">
                     {LEAGUE.payouts[t.rank - 1] ? `$${LEAGUE.payouts[t.rank - 1]}` : ""}
@@ -142,12 +149,18 @@ function TeamCard({ line: t, currentRound }: { line: TeamLine; currentRound: num
           <span className="mr-1.5 text-slate-500">{t.rank}.</span>
           {t.team.name} <span className="text-xs font-normal text-slate-500">{t.team.owner}</span>
         </span>
-        <span className="shrink-0 text-sm font-bold tabular-nums text-white">{fmt(t.total)}</span>
+        <span className="flex shrink-0 items-baseline gap-3 tabular-nums">
+          <span className="text-[11px] text-slate-400">
+            {t.alive}/{t.players.length} left · <span className="text-amber-300">${t.dollarsLeft}</span>/{t.spent}
+          </span>
+          <span className="text-sm font-bold text-white">{fmt(t.total)}</span>
+        </span>
       </div>
       <table className="w-full border-separate border-spacing-0 text-sm">
         <thead>
           <tr className="text-[10px] uppercase tracking-wider text-slate-500">
             <th className="border-b border-slate-800 px-3 py-1.5 text-left font-medium">Player</th>
+            <th className="border-b border-slate-800 px-1.5 py-1.5 text-right font-medium">$</th>
             {ROUNDS.map((r) => (
               <th
                 key={r.round}
@@ -165,6 +178,11 @@ function TeamCard({ line: t, currentRound }: { line: TeamLine; currentRound: num
           ))}
         </tbody>
       </table>
+      {t.team.dropped?.length ? (
+        <div className="px-3 py-1.5 text-[11px] text-slate-500">
+          Dropped: {t.team.dropped.map((d) => `${d.name} (${d.price})`).join(", ")}
+        </div>
+      ) : null}
     </div>
   );
 }
@@ -180,10 +198,10 @@ function PlayerRow({ p, currentRound }: { p: PlayerLine; currentRound: number })
         </div>
         <div className="mt-0.5 flex gap-1.5 text-[10px] tabular-nums text-slate-500">
           <span>{p.nflTeam}</span>
-          <span>${p.price}</span>
           <StatusLabel status={now} eliminated={p.eliminated} />
         </div>
       </td>
+      <td className="border-b border-slate-800/60 px-1.5 py-1.5 text-right text-xs tabular-nums text-amber-300/90">${p.price}</td>
       {p.rounds.map((r) => (
         <td
           key={r.round}
