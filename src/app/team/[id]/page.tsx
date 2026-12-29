@@ -2,7 +2,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { ROUNDS } from "@/lib/nfl";
-import type { RawStats } from "@/lib/scoring";
+import { yardsPast30, type RawStats } from "@/lib/scoring";
 import { LEAGUE, loadBoard, type PlayerLine } from "@/lib/standings";
 import { AutoRefresh } from "../../auto-refresh";
 
@@ -130,7 +130,7 @@ const K_COLS: Col[] = [
   { label: "FG", title: "Made/attempted", value: pair("fgm", "fga") },
   { label: "Long", value: num("fgm_lng") },
   { label: "FG Yds", title: "Total yards of made field goals", value: num("fgm_yds") },
-  { label: "Yds past 30", title: "Each make is 3 pts + 0.1 per yard past 30", value: num("fgm_yds_over_30") },
+  { label: "Yds past 30", title: "Each make is 3 pts + 0.1 per yard past 30", value: (s) => String(yardsPast30(s)) },
   { label: "XP", title: "Made/attempted", value: pair("xpm", "xpa") },
 ];
 

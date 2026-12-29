@@ -36,7 +36,18 @@ export function offensePoints(s: RawStats): number {
  * Misses never cost points.
  */
 export function kickerPoints(s: RawStats): number {
-  return n(s, "xpm") + n(s, "fgm") * 3 + n(s, "fgm_yds_over_30") * 0.1;
+  return n(s, "xpm") + n(s, "fgm") * 3 + yardsPast30(s) * 0.1;
+}
+
+/**
+ * Yards past 30 summed over made field goals. Sleeper's `fgm_yds_over_30` can
+ * drop a kick (2025 NFC title game: Mevis made 44 and 50, Sleeper said 20, not
+ * 34) while `fgm_yds` stays right. Total yards minus 30 per make can only
+ * undercount (a kick under 30 subtracts), so the larger of the two is never
+ * too high and catches the dropped kick.
+ */
+export function yardsPast30(s: RawStats): number {
+  return Math.max(n(s, "fgm_yds_over_30"), n(s, "fgm_yds") - 30 * n(s, "fgm"));
 }
 
 /** Points-allowed scale from the rules sheet, indexed by points allowed 0–37; 38+ is -4. */
