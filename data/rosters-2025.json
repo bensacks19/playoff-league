@@ -13,7 +13,7 @@
     { "name": "Marshall", "players": [["Trevor Lawrence", 5], ["Travis Etienne", 20], ["Rhamondre Stevenson", 16], ["A.J. Brown", 22], ["D.J. Moore", 10], ["Brian Thomas", 8], ["Brenton Strange", 8], ["Cam Little", 2], ["Texans", 9]] },
     { "name": "Hoeler", "players": [["Jalen Hurts", 36], ["RJ Harvey", 25], ["Zach Charbonnet", 19], ["Romeo Doubs", 8], ["Ricky Pearsall", 3], ["Dawson Knox", 5], ["Troy Franklin", 1], ["Matt Prater", 1], ["Bears", 1]] },
     { "name": "Piperis", "players": [["Brock Purdy", 11], ["Christian McCaffrey", 39], ["Josh Jacobs", 16], ["Luther Burden", 8], ["Ladd McConkey", 8], ["Dalton Schultz", 9], ["Jalen Coker", 2], ["Andy Borregales", 4], ["Packers", 2]], "dropped": [["Jordan Love", 1]] },
-    { "name": "Padraig", "players": [["C.J. Stroud", 3], ["Kyren Williams", 29], ["Woody Marks", 16], ["Nico Collins", 24], ["Rome Odunze", 8], ["Oronde Gadsden II", 1], ["Cole Kmet", 1], ["Harrison Mevis", 9], ["Rams", 10]] },
+    { "name": "Padraig", "players": [["C.J. Stroud", 3], ["Kyren Williams", 29], ["Woody Marks", 16], ["Nico Collins", 24], ["Rome Odunze", 7], ["Oronde Gadsden II", 1], ["Cole Kmet", 1], ["Harrison Mevis", 9], ["Rams", 10]] },
     { "name": "Russell", "players": [["Sam Darnold", 9], ["Omarion Hampton", 12], ["Bhayshul Tuten", 3], ["Puka Nacua", 44], ["Courtland Sutton", 16], ["Quentin Johnston", 3], ["Kayshon Boutte", 4], ["Jason Myers", 8], ["Chargers", 1]] }
   ]
 }
