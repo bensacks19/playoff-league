@@ -2,7 +2,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { ROUNDS } from "@/lib/nfl";
-import { yardsPast30, type RawStats } from "@/lib/scoring";
+import type { RawStats } from "@/lib/scoring";
 import { LEAGUE, loadBoard, type PlayerLine } from "@/lib/standings";
 import { AutoRefresh } from "../../auto-refresh";
 
@@ -95,7 +95,8 @@ async function TeamStats({
 
 // ---------- stat columns ----------
 
-type Col = { label: string; title?: string; value: (s: RawStats) => string };
+/** `fgs`: a kicker's made field goal lengths for the view (ESPN), null if unknown. */
+type Col = { label: string; title?: string; value: (s: RawStats, fgs: number[] | null) => string };
 
 const v = (s: RawStats, k: string) => s[k] ?? 0;
 const num = (k: string) => (s: RawStats) => String(v(s, k));
@@ -128,9 +129,7 @@ const SKILL_COLS: Col[] = [
 
 const K_COLS: Col[] = [
   { label: "FG", title: "Made/attempted", value: pair("fgm", "fga") },
-  { label: "Long", value: num("fgm_lng") },
-  { label: "FG Yds", title: "Total yards of made field goals", value: num("fgm_yds") },
-  { label: "Yds past 30", title: "Each make is 3 pts + 0.1 per yard past 30", value: (s) => String(yardsPast30(s)) },
+  { label: "Made FGs (yds)", title: "Each make is worth 0.1 x its length, minimum 3.0", value: (_s, fgs) => (fgs ? (fgs.length ? fgs.join(", ") : "—") : "n/a") },
   { label: "XP", title: "Made/attempted", value: pair("xpm", "xpa") },
 ];
 
@@ -183,6 +182,11 @@ function StatTable({ title, cols, players, view }: { title: string; cols: Col[];
             {players.map((p) => {
               const r = view === "total" ? null : p.rounds[view - 1];
               const stats = r ? r.stats : sumStats(p.rounds.map((x) => x.stats));
+              const fgs = r
+                ? r.fieldGoals
+                : p.rounds.some((x) => x.fieldGoals)
+                  ? p.rounds.flatMap((x) => x.fieldGoals ?? [])
+                  : null;
               const points = r ? r.points : p.total;
               const played = r ? r.status.kind === "live" || r.status.kind === "final" : p.rounds.some((x) => x.status.kind === "live" || x.status.kind === "final");
               const live = r ? r.status.kind === "live" : p.live;
@@ -197,7 +201,7 @@ function StatTable({ title, cols, players, view }: { title: string; cols: Col[];
                   <td className={`${td} text-amber-300/90`}>${p.price}</td>
                   {cols.map((c) => (
                     <td key={c.label} className={`${td} ${played && stats ? "text-slate-300" : "text-slate-700"}`}>
-                      {played && stats ? c.value(stats) : "—"}
+                      {played && stats ? c.value(stats, fgs) : "—"}
                     </td>
                   ))}
                   <td className={`${td} font-semibold ${live ? "text-emerald-300" : played ? "text-white" : "text-slate-700"}`}>

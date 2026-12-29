@@ -31,12 +31,17 @@ export function offensePoints(s: RawStats): number {
 
 /**
  * Kicker: 1 per extra point; a made field goal is worth 0.1 x its distance with
- * a floor of 3.0. Sleeper reports `fgm_yds_over_30` (the yards beyond 30 summed
- * over made kicks), so each make is 3 plus a tenth of a point per yard past 30.
- * Misses never cost points.
+ * a floor of 3.0. Scored from each kick's exact length (ESPN play-by-play) when
+ * given; otherwise from Sleeper's summed yardage. Misses never cost points.
  */
-export function kickerPoints(s: RawStats): number {
+export function kickerPoints(s: RawStats, fieldGoals?: number[] | null): number {
+  if (fieldGoals) return n(s, "xpm") + fieldGoals.reduce((sum, d) => sum + fieldGoalPoints(d), 0);
   return n(s, "xpm") + n(s, "fgm") * 3 + yardsPast30(s) * 0.1;
+}
+
+/** One made field goal: 0.1 x its length, never less than 3.0. */
+export function fieldGoalPoints(distance: number): number {
+  return Math.max(3, distance * 0.1);
 }
 
 /**
@@ -83,8 +88,10 @@ export function defensePoints(s: RawStats): number {
 
 export type Position = "QB" | "RB" | "WR" | "TE" | "K" | "DEF";
 
-export function playerPoints(position: Position, s: RawStats | undefined): number {
-  if (!s) return 0;
-  const pts = position === "K" ? kickerPoints(s) : position === "DEF" ? defensePoints(s) : offensePoints(s);
+/** `fieldGoals`: exact made-FG lengths from ESPN, when available (kickers only). */
+export function playerPoints(position: Position, s: RawStats | undefined, fieldGoals?: number[] | null): number {
+  if (!s && !fieldGoals?.length) return 0;
+  s ??= {};
+  const pts = position === "K" ? kickerPoints(s, fieldGoals) : position === "DEF" ? defensePoints(s) : offensePoints(s);
   return Math.round(pts * 100) / 100;
 }

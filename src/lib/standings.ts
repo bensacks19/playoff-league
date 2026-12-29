@@ -1,5 +1,5 @@
 import league from "@/data/league.json";
-import { fetchRoundGames, fetchRoundStats, ROUNDS, type Game } from "./nfl";
+import { fetchFieldGoals, fetchRoundGames, fetchRoundStats, ROUNDS, type FieldGoals, type Game } from "./nfl";
 import { playerPoints, type Position, type RawStats } from "./scoring";
 
 export type LeaguePlayer = { id: string; name: string; position: Position; nflTeam: string; price: number };
@@ -38,6 +38,8 @@ export type PlayerLine = LeaguePlayer & {
     stats: RawStats | null;
     /** "vs BUF" / "@ BUF" when his team has a game this round. */
     opponent: string | null;
+    /** Kickers: lengths of made field goals (ESPN), null if unavailable. */
+    fieldGoals: number[] | null;
   }>;
   eliminated: boolean;
   /** Playing right now. */
@@ -85,6 +87,13 @@ export async function loadBoard(): Promise<Board> {
   const gameFor = (team: string, round: number) =>
     games.find((g) => g.round === round && (g.home === team || g.away === team)) ?? null;
 
+  // Exact field goal lengths for every started game with a rostered kicker in it.
+  const kickerTeams = new Set(LEAGUE.teams.flatMap((t) => t.players.filter((p) => p.position === "K").map((p) => p.nflTeam)));
+  const fgGames = games.filter((g) => g.state !== "pre" && (kickerTeams.has(g.home) || kickerTeams.has(g.away)));
+  const fgByGame = new Map<string, FieldGoals | null>(
+    await Promise.all(fgGames.map(async (g) => [g.id, await fetchFieldGoals(g)] as const))
+  );
+
   const teams: TeamLine[] = LEAGUE.teams.map((team) => {
     const players: PlayerLine[] = team.players.map((p) => {
       const rounds = ROUNDS.map(({ round }) => {
@@ -98,7 +107,9 @@ export async function loadBoard(): Promise<Board> {
               : { kind: "final", label: g.detail || "Final", won: g.winner === p.nflTeam };
         const line = stats[round - 1][p.id] ?? null;
         const opponent = g ? (g.home === p.nflTeam ? `vs ${g.away}` : `@ ${g.home}`) : null;
-        return { round, points: playerPoints(p.position, line ?? undefined), status, stats: line, opponent };
+        const fgs = p.position === "K" && g ? fgByGame.get(g.id) : null;
+        const fieldGoals = fgs ? (fgs[p.nflTeam] ?? []) : null;
+        return { round, points: playerPoints(p.position, line ?? undefined, fieldGoals), status, stats: line, opponent, fieldGoals };
       });
       return {
         ...p,

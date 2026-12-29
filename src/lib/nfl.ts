@@ -1,6 +1,8 @@
-// Live NFL data: per-player stats from Sleeper, game clocks and results from ESPN.
-// Both are fetched fresh on every request (no cache) so scores are live.
+// Live NFL data: per-player stats from Sleeper; game clocks, results and exact
+// field goal lengths from ESPN. Read fresh on every request so scores are live,
+// except finished games' field goals, which never change and are cached.
 
+import { cacheLife } from "next/cache";
 import type { RawStats } from "./scoring";
 
 export const ROUNDS = [
@@ -12,6 +14,8 @@ export const ROUNDS = [
 ] as const;
 
 export type Game = {
+  /** ESPN event id. */
+  id: string;
   round: number;
   date: string;
   state: "pre" | "in" | "post";
@@ -40,6 +44,7 @@ export async function fetchRoundStats(season: number, round: number): Promise<Re
 }
 
 type EspnEvent = {
+  id: string;
   date: string;
   status?: { type?: { state?: string; completed?: boolean; shortDetail?: string } };
   competitions?: Array<{
@@ -66,6 +71,7 @@ export async function fetchRoundGames(season: number, round: number): Promise<Ga
       const state = t?.completed ? "post" : t?.state === "in" ? "in" : t?.state === "post" ? "post" : "pre";
       const winnerSide = state === "post" ? (home.winner ? home : away.winner ? away : null) : null;
       games.push({
+        id: ev.id,
         round,
         date: ev.date,
         state,
@@ -90,4 +96,73 @@ export function kickoffLabel(iso: string): string {
     hour: "numeric",
     minute: "2-digit",
   });
+}
+
+/** Made field goal distances by kicking team for one game, e.g. { LAR: [44, 50] }. */
+export type FieldGoals = Record<string, number[]>;
+
+/**
+ * Field goal distances from ESPN's play-by-play. Sleeper only gives summed
+ * yardage, which it has gotten wrong (it dropped a Mevis 44-yarder from the
+ * 2025 NFC title game), so kickers are scored from these exact lengths.
+ * Finished games never change and are cached; games in progress are read fresh.
+ * Returns null if ESPN can't be reached, so callers can fall back to Sleeper.
+ */
+export async function fetchFieldGoals(game: Game): Promise<FieldGoals | null> {
+  if (game.state === "pre") return {};
+  try {
+    return game.state === "post" ? await finishedFieldGoals(game.id) : await readFieldGoals(game.id, true);
+  } catch {
+    return null;
+  }
+}
+
+/** Throws on failure so a bad response is never cached. */
+async function finishedFieldGoals(eventId: string): Promise<FieldGoals> {
+  "use cache";
+  cacheLife("days");
+  return readFieldGoals(eventId, false);
+}
+
+type EspnSummary = {
+  drives?: {
+    previous?: EspnDrive[];
+    current?: EspnDrive;
+  };
+};
+type EspnDrive = {
+  id?: string;
+  team?: { abbreviation?: string };
+  plays?: Array<{ type?: { id?: string }; statYardage?: number }>;
+};
+
+/** ESPN play type 59 is "Field Goal Good"; its statYardage is the kick's length. */
+const FIELD_GOAL_GOOD = "59";
+
+async function readFieldGoals(eventId: string, live: boolean): Promise<FieldGoals> {
+  const r = await fetch(
+    `https://site.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=${eventId}`,
+    live ? { cache: "no-store" } : undefined
+  );
+  if (!r.ok) throw new Error(`ESPN summary ${eventId}: HTTP ${r.status}`);
+  const data = (await r.json()) as EspnSummary;
+  if (!data.drives) throw new Error(`ESPN summary ${eventId}: no drives`);
+  const drives = [...(data.drives.previous ?? []), ...(data.drives.current ? [data.drives.current] : [])];
+  const out: FieldGoals = {};
+  const seen = new Set<string>();
+  for (const d of drives) {
+    // The live drive can also appear at the end of previous; count it once.
+    if (d.id) {
+      if (seen.has(d.id)) continue;
+      seen.add(d.id);
+    }
+    const team = d.team?.abbreviation ? abbr(d.team.abbreviation) : null;
+    if (!team) continue;
+    for (const p of d.plays ?? []) {
+      if (p.type?.id === FIELD_GOAL_GOOD && typeof p.statYardage === "number") {
+        (out[team] ??= []).push(p.statYardage);
+      }
+    }
+  }
+  return out;
 }
