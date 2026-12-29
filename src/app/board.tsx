@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { ROUNDS, type Game } from "@/lib/nfl";
 import { LEAGUE, loadBoard, type PlayerLine, type RoundStatus, type TeamLine } from "@/lib/standings";
 import { AutoRefresh } from "./auto-refresh";
@@ -71,10 +72,10 @@ export async function Board() {
                 <tr key={t.team.id} className="bg-slate-900/40">
                   <td className="border-b border-slate-800/60 px-2 py-2 text-xs tabular-nums text-slate-500 sm:px-3">{t.rank}</td>
                   <td className="border-b border-slate-800/60 px-2 py-2">
-                    <a href={`#${t.team.id}`} className="font-medium text-slate-100 hover:text-indigo-300">
+                    <Link href={`/team/${t.team.id}`} className="font-medium text-slate-100 hover:text-indigo-300">
                       {t.team.name}
-                    </a>
-                    <div className="text-[11px] text-slate-500">{t.team.owner}</div>
+                    </Link>
+                    {t.team.owner && <div className="text-[11px] text-slate-500">{t.team.owner}</div>}
                   </td>
                   <td className="border-b border-slate-800/60 px-2 py-2 text-right font-semibold tabular-nums text-white">{fmt(t.total)}</td>
                   {ROUNDS.map((r, i) => (
@@ -147,7 +148,8 @@ function TeamCard({ line: t, currentRound }: { line: TeamLine; currentRound: num
       <div className="flex items-baseline justify-between gap-2 bg-slate-900 px-3 py-2">
         <span className="truncate text-sm font-medium text-slate-100">
           <span className="mr-1.5 text-slate-500">{t.rank}.</span>
-          {t.team.name} <span className="text-xs font-normal text-slate-500">{t.team.owner}</span>
+          <Link href={`/team/${t.team.id}`} className="hover:text-indigo-300">{t.team.name}</Link>{" "}
+          <span className="text-xs font-normal text-slate-500">{t.team.owner}</span>
         </span>
         <span className="flex shrink-0 items-baseline gap-3 tabular-nums">
           <span className="text-[11px] text-slate-400">

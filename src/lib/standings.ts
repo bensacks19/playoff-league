@@ -1,6 +1,6 @@
 import league from "@/data/league.json";
 import { fetchRoundGames, fetchRoundStats, ROUNDS, type Game } from "./nfl";
-import { playerPoints, type Position } from "./scoring";
+import { playerPoints, type Position, type RawStats } from "./scoring";
 
 export type LeaguePlayer = { id: string; name: string; position: Position; nflTeam: string; price: number };
 export type LeagueTeam = {
@@ -30,7 +30,15 @@ export type RoundStatus =
 
 export type PlayerLine = LeaguePlayer & {
   total: number;
-  rounds: Array<{ round: number; points: number; status: RoundStatus }>;
+  rounds: Array<{
+    round: number;
+    points: number;
+    status: RoundStatus;
+    /** Sleeper's raw stat line for the round, if he has played. */
+    stats: RawStats | null;
+    /** "vs BUF" / "@ BUF" when his team has a game this round. */
+    opponent: string | null;
+  }>;
   eliminated: boolean;
   /** Playing right now. */
   live: boolean;
@@ -88,7 +96,9 @@ export async function loadBoard(): Promise<Board> {
             : g.state === "in"
               ? { kind: "live", label: g.detail }
               : { kind: "final", label: g.detail || "Final", won: g.winner === p.nflTeam };
-        return { round, points: playerPoints(p.position, stats[round - 1][p.id]), status };
+        const line = stats[round - 1][p.id] ?? null;
+        const opponent = g ? (g.home === p.nflTeam ? `vs ${g.away}` : `@ ${g.home}`) : null;
+        return { round, points: playerPoints(p.position, line ?? undefined), status, stats: line, opponent };
       });
       return {
         ...p,
