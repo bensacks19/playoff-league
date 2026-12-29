@@ -5,6 +5,9 @@ import { AutoRefresh } from "./auto-refresh";
 
 const fmt = (x: number) => x.toFixed(2);
 
+const BTN =
+  "inline-block rounded border border-slate-700 bg-slate-800/60 px-1.5 py-0.5 text-[10px] font-medium text-slate-300 transition hover:border-indigo-500 hover:text-indigo-200";
+
 const POS_BADGE: Record<string, string> = {
   QB: "bg-orange-500/20 text-orange-300",
   RB: "bg-yellow-500/20 text-yellow-300",
@@ -72,9 +75,17 @@ export async function Board() {
                 <tr key={t.team.id} className="bg-slate-900/40">
                   <td className="border-b border-slate-800/60 px-2 py-2 text-xs tabular-nums text-slate-500 sm:px-3">{t.rank}</td>
                   <td className="border-b border-slate-800/60 px-2 py-2">
-                    <Link href={`/team/${t.team.id}`} className="font-medium text-slate-100 hover:text-indigo-300">
-                      {t.team.name}
-                    </Link>
+                    <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
+                      <span className="font-medium text-slate-100">{t.team.name}</span>
+                      <span className="flex gap-1">
+                        <a href={`#${t.team.id}`} className={BTN} title="Jump to this team's round-by-round totals">
+                          Rounds
+                        </a>
+                        <Link href={`/team/${t.team.id}`} className={BTN} title="Full stats for every player">
+                          Stats
+                        </Link>
+                      </span>
+                    </div>
                     {t.team.owner && <div className="text-[11px] text-slate-500">{t.team.owner}</div>}
                   </td>
                   <td className="border-b border-slate-800/60 px-2 py-2 text-right font-semibold tabular-nums text-white">{fmt(t.total)}</td>
@@ -148,8 +159,10 @@ function TeamCard({ line: t, currentRound }: { line: TeamLine; currentRound: num
       <div className="flex items-baseline justify-between gap-2 bg-slate-900 px-3 py-2">
         <span className="truncate text-sm font-medium text-slate-100">
           <span className="mr-1.5 text-slate-500">{t.rank}.</span>
-          <Link href={`/team/${t.team.id}`} className="hover:text-indigo-300">{t.team.name}</Link>{" "}
-          <span className="text-xs font-normal text-slate-500">{t.team.owner}</span>
+          {t.team.name} <span className="text-xs font-normal text-slate-500">{t.team.owner}</span>{" "}
+          <Link href={`/team/${t.team.id}`} className={`${BTN} ml-1 align-middle`}>
+            Stats
+          </Link>
         </span>
         <span className="flex shrink-0 items-baseline gap-3 tabular-nums">
           <span className="text-[11px] text-slate-400">
