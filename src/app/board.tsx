@@ -25,8 +25,8 @@ export async function Board() {
 
   return (
     <div className="space-y-8">
-      {/* Refresh every 30s during games, every 5 min otherwise. */}
-      <AutoRefresh seconds={anyLive ? 30 : 300} />
+      {/* Refresh every 15s during games, every 5 min otherwise. */}
+      <AutoRefresh seconds={anyLive ? 15 : 300} />
 
       <section className="space-y-2">
         <h2 className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-slate-500">

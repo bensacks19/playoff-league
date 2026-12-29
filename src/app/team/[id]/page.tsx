@@ -48,7 +48,7 @@ async function TeamStats({
 
   return (
     <div className="space-y-6">
-      {board.anyLive && <AutoRefresh seconds={30} />}
+      {board.anyLive && <AutoRefresh seconds={15} />}
       <header className="flex flex-wrap items-end justify-between gap-3">
         <div>
           <h1 className="text-2xl font-semibold text-slate-100">{line.team.name}</h1>
