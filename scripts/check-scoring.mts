@@ -17,7 +17,7 @@ for (const w of [1, 2, 3, 4]) {
     if (pos === "QB" || pos === "RB" || pos === "WR" || pos === "TE") {
       if (s.pts_half_ppr == null) continue;
       checked++;
-      const expected = (s.pts_half_ppr ?? 0) + (s.pass_td ?? 0) * 1 + (s.pass_int ?? 0) * -1;
+      const expected = (s.pts_half_ppr ?? 0) + (s.pass_td ?? 0) * 1 + (s.pass_int ?? 0) * -1 - (s.st_fum_rec ?? 0) - (s.st_ff ?? 0);
       const got = offensePoints(s);
       if (Math.abs(got - expected) > 0.011) mismatches.push(`wk${w} ${name}: ours ${got.toFixed(2)} vs sleeper-adjusted ${expected.toFixed(2)}`);
     } else if (pos === "K" && (s.fga || s.xpa)) {

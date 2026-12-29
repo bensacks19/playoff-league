@@ -8,7 +8,7 @@ export type RawStats = Record<string, number | undefined>;
 
 const n = (s: RawStats, k: string) => s[k] ?? 0;
 
-/** QB / RB / WR / TE: The Rook's scoring with half a point per reception. */
+/** QB / RB / WR / TE: The Rook's scoring with half a point per reception, plus return TDs. */
 export function offensePoints(s: RawStats): number {
   return (
     n(s, "pass_yd") * 0.04 +
@@ -22,7 +22,10 @@ export function offensePoints(s: RawStats): number {
     n(s, "rec_yd") * 0.1 +
     n(s, "rec_td") * 6 +
     n(s, "rec_2pt") * 2 +
-    n(s, "fum_lost") * -2
+    n(s, "fum_lost") * -2 +
+    // Kick and punt return TDs. Sleeper files them under st_td on the player's
+    // line (there is no ret_td); the defense also gets its def_st_td for them.
+    n(s, "st_td") * 6
   );
 }
 
