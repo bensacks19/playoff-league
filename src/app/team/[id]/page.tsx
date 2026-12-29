@@ -138,7 +138,7 @@ const DEF_COLS: Col[] = [
   { label: "Pts Allowed", value: num("pts_allow") },
   { label: "Sacks", value: num("sack") },
   { label: "INT", value: num("int") },
-  { label: "Fum Rec", value: num("fum_rec") },
+  { label: "Fum Rec", title: "Includes special-teams recoveries (muffed punts/kicks)", value: (s) => String(v(s, "fum_rec") + v(s, "def_st_fum_rec")) },
   { label: "Def TD", value: num("def_td") },
   { label: "ST TD", value: num("def_st_td") },
   { label: "Safety", value: num("safe") },

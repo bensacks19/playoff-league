@@ -59,7 +59,9 @@ export function defensePoints(s: RawStats): number {
   return (
     n(s, "sack") * 1 +
     n(s, "int") * 2 +
-    n(s, "fum_rec") * 2 +
+    // Fumble recoveries on defense and on special teams (muffed punts/kicks),
+    // which Sleeper keeps in a separate def_st_fum_rec.
+    (n(s, "fum_rec") + n(s, "def_st_fum_rec")) * 2 +
     n(s, "safe") * 2 +
     n(s, "blk_kick") * 2 +
     n(s, "def_td") * 6 +
