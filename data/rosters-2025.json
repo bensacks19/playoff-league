@@ -3,7 +3,7 @@
   "season": 2025,
   "payouts": [700, 400, 100],
   "teams": [
-    { "name": "Bones", "players": [["Josh Allen", 45], ["Tank Bigsby", 3], ["Ty Johnson", 6], ["Khalil Shakir", 16], ["Dalton Kincaid", 11], ["Cooper Kupp", 2], ["Joshua Palmer", 5], ["Jake Elliott", 2], ["Patriots", 8]], "dropped": [["Bears", 2]] },
+    { "name": "Bones", "players": [["Josh Allen", 45], ["Tank Bigsby", 3], ["Ty Johnson", 6], ["Khalil Shakir", 16], ["Dalton Kincaid", 11], ["Cooper Kupp", 2], ["DeMario Douglas", 0], ["Jake Elliott", 2], ["Patriots", 8]], "dropped": [["Bears", 2], ["Josh Palmer", 5]] },
     { "name": "Cerone", "players": [["Caleb Williams", 8], ["TreVeyon Henderson", 18], ["Jaleel McLaughlin", 1], ["Stefon Diggs", 21], ["Davante Adams", 32], ["Jayden Higgins", 7], ["Brandin Cooks", 6], ["Cairo Santos", 2], ["Broncos", 5]] },
     { "name": "Charlie", "players": [["Jordan Love", 1], ["Saquon Barkley", 30], ["Kenny Gainwell", 8], ["DeVonta Smith", 18], ["Brenton Strange", 8], ["Jakobi Meyers", 15], ["Parker Washington", 10], ["Wil Lutz", 3], ["Eagles", 7]] },
     { "name": "Chuck", "players": [["Justin Herbert", 4], ["Kenneth Walker III", 15], ["D'Andre Swift", 17], ["Dallas Goedert", 13], ["George Kittle", 8], ["Tetairoa McMillan", 9], ["DK Metcalf", 14], ["Ka'imi Fairbairn", 7], ["Seahawks", 10]] },

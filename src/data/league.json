@@ -55,11 +55,11 @@
           "price": 2
         },
         {
-          "id": "7670",
-          "name": "Joshua Palmer",
+          "id": "9501",
+          "name": "DeMario Douglas",
           "position": "WR",
-          "nflTeam": "BUF",
-          "price": 5
+          "nflTeam": "NE",
+          "price": 0
         },
         {
           "id": "4195",
@@ -80,6 +80,10 @@
         {
           "name": "Bears D/ST",
           "price": 2
+        },
+        {
+          "name": "Josh Palmer",
+          "price": 5
         }
       ]
     },
