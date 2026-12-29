@@ -192,10 +192,10 @@
           "price": 18
         },
         {
-          "id": "9480",
-          "name": "Brenton Strange",
+          "id": "11603",
+          "name": "AJ Barner",
           "position": "TE",
-          "nflTeam": "JAX",
+          "nflTeam": "SEA",
           "price": 8
         },
         {
@@ -561,10 +561,10 @@
           "price": 8
         },
         {
-          "id": "11603",
-          "name": "AJ Barner",
+          "id": "9480",
+          "name": "Brenton Strange",
           "position": "TE",
-          "nflTeam": "SEA",
+          "nflTeam": "JAX",
           "price": 8
         },
         {
